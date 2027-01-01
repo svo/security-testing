@@ -10,7 +10,7 @@
 
 - name: Install docker apt repository
   ansible.builtin.apt_repository:
-    repo: |
+    repo: >-
       deb [arch={{ [ansible_architecture] | map('extract', docker_deb_architecture) | first }}]
       https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }}
       stable
